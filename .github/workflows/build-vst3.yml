@@ -17,7 +17,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Configure
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
@@ -26,7 +26,7 @@ jobs:
         run: cmake --build build --config Release --target FlorDeFuego_VST3 --parallel 2
 
       - name: Upload VST3 bundle
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: FlorDeFuego-Windows-VST3
           path: build/FlorDeFuego_artefacts/Release/VST3/FlorDeFuego.vst3
